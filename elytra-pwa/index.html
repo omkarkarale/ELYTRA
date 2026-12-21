@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f6e56">
+<title>Elytra</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><b>ELYTRA</b><span id="status" class="chip">Not connected</span></div>
+  <div class="hbtns">
+    <button id="btnConnect" class="primary">Connect</button>
+    <button id="btnDemo">Demo</button>
+  </div>
+</header>
+
+<main>
+  <div id="support" class="note" hidden></div>
+
+  <section id="banner" class="banner grey">
+    <div id="bannerTitle">Not connected</div>
+    <div id="bannerSub">Press Connect to pair with the controller, or Demo to try the app.</div>
+  </section>
+
+  <section class="card">
+    <h2>Field map</h2>
+    <div id="map"></div>
+    <p class="hint">Each line is one lateral. Colour shows its state. This version finds which lateral has the problem, not the position along it.</p>
+  </section>
+
+  <section class="card">
+    <h2>Laterals</h2>
+    <div id="tiles" class="tiles"></div>
+  </section>
+
+  <section class="card" id="detail"></section>
+
+  <section class="card">
+    <h2>Submain pressure</h2>
+    <div class="big" id="pVal">–</div>
+    <div id="pSpark"></div>
+    <p class="hint">One shared sensor at the submain inlet. If it drops while every lateral drops too, suspect the pump or filter, not clogging.</p>
+  </section>
+
+  <section class="card" id="demoBox" hidden>
+    <h2>Demo controls (simulated data)</h2>
+    <div id="demoSliders"></div>
+    <p class="hint">Raise a clog slider to about 15% for a yellow warning and 30%+ for red. 100% means the lateral valve is closed.</p>
+  </section>
+
+  <section class="card">
+    <h2>Actions</h2>
+    <div class="row">
+      <button id="btnCalAll">Calibrate all</button>
+      <button id="btnCsv">Export data (CSV)</button>
+      <button id="btnClear">Clear event log</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Event log</h2>
+    <div id="log"></div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script src="protocol.js"></script>
+<script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
